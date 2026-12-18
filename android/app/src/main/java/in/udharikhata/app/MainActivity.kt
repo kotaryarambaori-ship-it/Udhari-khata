@@ -1,4 +1,4 @@
-package in.udharikhata.app
+package com.udharikhata.app
 
 import android.app.Activity
 import android.os.Bundle
