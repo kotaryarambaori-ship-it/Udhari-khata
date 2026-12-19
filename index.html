@@ -43,7 +43,7 @@ input,select{font:inherit}.panel{background:white;border:1px solid var(--line);b
 <div class="toolbar"><button class="btn" id="newName">＋ नया नाम</button><button class="btn" id="newDate">＋ अगली तारीख</button><button class="btn light" id="editMode">EDIT बंद</button></div>
 <section class="panel" id="namePanel" hidden><label for="nameInput">व्यक्ति का नाम</label><div class="inline"><input class="field" id="nameInput" maxlength="60" placeholder="जैसे रामेश, रिंकू, गणेश"><button class="btn" id="saveName">नाम जोड़ें</button><button class="btn light" id="cancelName">रद्द</button></div><small id="nameError" style="color:var(--red)"></small></section>
 <section id="dates"></section>
-<section class="footer"><div><small style="color:var(--muted)">सभी तारीखों का कुल</small><div class="grand" id="allTotal">₹0</div></div><div class="inline"><button class="btn light" id="backup">Backup</button><button class="btn light" id="restore">Restore</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></section>
+<section class="footer"><div><small style="color:var(--muted)">सभी तारीखों का कुल</small><div class="grand" id="allTotal">₹0</div></div><div class="inline"><button class="btn light" id="backup">Backup</button><button class="btn light" id="restore">Restore</button><button class="btn red" id="allClear">सब हिसाब साफ़ करें</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></section>
 <p class="hint" id="status">हर नाम के नीचे जितनी चाहें रकम जोड़ें। लाल × से रकम या उस तारीख का नाम हटाएँ। Backup समय-समय पर डाउनलोड कर लें।</p>
 </main>
 <script>
@@ -109,6 +109,7 @@ $('dates').addEventListener('click',e=>{
 });
 $('backup').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='udhari-khata-backup.json';a.click();URL.revokeObjectURL(url)};
 $('restore').onclick=()=>$('restoreFile').click();
+$('allClear').onclick=()=>{if(!confirm('क्या पूरा उधारी खाता साफ़ करना है? सभी तारीखें, नाम और रकम इस मोबाइल से हट जाएँगे। पहले Backup कर लें।'))return;if(!confirm('आखिरी पुष्टि: क्या आप सचमुच पूरा हिसाब मिटाना चाहते हैं?'))return;state=seed();save(false);render();$('status').textContent='पूरा हिसाब साफ़ हो गया। नया खाली खाता तैयार है।';};
 $('restoreFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!Array.isArray(x.p)||!Array.isArray(x.r))throw Error();if(confirm('मौजूदा हिसाब की जगह बैकअप लाएँ?')){state=x;normalize();save();render();alert('Backup वापस आ गया।')}}catch(err){alert('यह सही backup फाइल नहीं है।')}e.target.value=''};reader.readAsText(f)};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});
 $('install').onclick=async()=>{if(!deferred){alert('Chrome के ⋮ मेन्यू से Add to Home screen चुनें।');return}deferred.prompt();await deferred.userChoice;deferred=null;$('install').hidden=true};
