@@ -4,155 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16794b">
-<meta name="description" content="बिना इंटरनेट उधारी का हिसाब रखें">
+<meta name="description" content="रोज़ का उधारी हिसाब रखें">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>उधार खाता</title>
+<title>नया उधार खाता</title>
 <style>
-:root{color-scheme:light;--green:#16794b;--dark:#123c29;--pale:#e7f4eb;--bg:#f3f7f4;--ink:#17231d;--muted:#718078;--line:#e3ebe5;--orange:#e99a36}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:var(--ink);padding:0 0 32px}
-header{background:var(--green);color:white;padding:22px 18px 24px;border-radius:0 0 26px 26px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px;margin:auto}.brand{font-size:25px;font-weight:800}.sub{font-size:13px;color:#d8eee0;margin-top:5px}
-main{max-width:900px;margin:0 auto;padding:0 14px}.summary{background:white;border-radius:18px;padding:16px 18px;margin:-13px auto 20px;box-shadow:0 5px 22px #183b2410;display:flex;justify-content:space-between;align-items:center;gap:10px}.summary small{color:var(--muted)}.total{font-size:30px;font-weight:850;color:var(--green);margin-top:3px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.person-form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}.person-form label{display:block;font-weight:750;margin-bottom:8px}.person-form-row{display:flex;gap:7px;flex-wrap:wrap}.person-form-row input{flex:1;min-width:150px}.person-form small{display:block;color:#b83232;margin-top:6px}.btn{border:0;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700;background:var(--green);color:white;cursor:pointer}.btn.light{background:white;color:var(--green);border:1px solid var(--line)}.btn.orange{background:var(--orange)}.btn.red{background:#b83232}.btn:active{transform:scale(.98)}
-.tools{display:flex;gap:8px;align-items:center;margin:12px 0}.tools input{flex:1;min-width:0}
-input{font:inherit}.search,.date-input,.amount-input,.name-input{border:1px solid var(--line);border-radius:9px;padding:9px;background:white;color:var(--ink);min-width:0}.search{width:100%}
-.table-card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 4px 16px #183b2408}
-/* Table grows with every new date. Only sideways scrolling is inside the table; vertical scrolling belongs to the whole page. */
-.scroll{overflow-x:auto;overflow-y:visible;max-height:none;-webkit-overflow-scrolling:touch}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:560px}th,td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
-thead th{background:var(--pale);color:var(--green);font-size:14px}
-th:first-child,td:first-child{position:sticky;left:0;background:#f8faf8;z-index:1;min-width:116px}thead th:first-child{z-index:2;background:var(--pale)}
-tfoot td{background:#eff8f1;color:var(--green);font-weight:850;border-bottom:0}tfoot td:first-child{z-index:2;background:#e6f3e9;color:var(--ink)}
-.name-input{width:100px;text-align:center;font-weight:750;border:0;background:transparent;color:inherit;padding:5px}.amount-input{width:78px;text-align:center;padding:8px 4px}.date-input{width:112px;text-align:center;padding:8px 3px}
-.person-head{display:flex;align-items:center;justify-content:center;gap:3px}.del{border:0;background:#fce9e9;color:#b83232;border-radius:7px;padding:6px 8px;font-size:11px;font-weight:800;white-space:nowrap}.row-del{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:4px;padding:0;border:0;border-radius:6px;background:#b83232;color:#fff;font-size:16px;font-weight:900;line-height:22px;vertical-align:middle;cursor:pointer}.row-del:disabled{opacity:.45}.cell-del{display:block;margin:4px auto 0;border:0;background:#fff0e8;color:#b83232;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:750;cursor:pointer}.cell-del:disabled{opacity:.45}
-.note{font-size:12px;color:var(--muted);margin:12px 2px}.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:white;border:1px solid var(--line);padding:14px 16px;border-radius:16px;margin-top:14px}.grand{font-size:25px;font-weight:850;color:var(--green)}
-.status{font-size:12px;color:#d8eee0}.empty{padding:24px;text-align:center;color:var(--muted)}
-@media(min-width:650px){header{padding:26px}.summary{margin-top:-16px}}
-\n.date-entries{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:240px}.entry{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;background:#f4f8f5;border:1px solid var(--line);border-radius:10px}.entry strong{color:var(--dark);font-size:13px}.entry .cell-del{margin:0}.add-entry{border:1px dashed var(--green);background:#f1f8f3;color:var(--green);border-radius:9px;padding:8px 10px;font-weight:750;white-space:nowrap}.muted-entry,.auto-label{font-size:12px;color:var(--muted)}.table-card{padding:10px;background:transparent;border:0;box-shadow:none;overflow:visible}.scroll{overflow:visible}.date-card{background:#fff;border:1px solid var(--line);border-radius:15px;margin:0 0 14px;overflow:hidden;box-shadow:0 3px 12px #183b2408}.date-card-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#e7f4eb;border-bottom:1px solid var(--line)}.date-card-head small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px}.date-card-head strong{display:block;color:var(--green);font-size:19px}.date-head-actions{display:flex;align-items:center;gap:7px}.date-edit-btn{border:0;border-radius:8px;background:var(--green);color:white;padding:8px 12px;font-weight:800}.date-table-wrap{overflow-x:auto}.date-table{width:100%;min-width:0;border-collapse:collapse}.date-table th,.date-table td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:normal}.date-table th{font-size:12px;color:var(--green);background:#f7fbf8}.date-table td{font-size:13px}.date-table .person-name{text-align:left;font-weight:750;padding-left:12px}.date-table .person-total{font-weight:800;color:var(--green)}.date-table .amount-input{width:82px;max-width:100%;}.date-table .cell-del{margin:auto;white-space:nowrap}.date-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px}.date-card-foot strong{font-size:13px;color:var(--green)}.date-card .empty{padding:12px;font-size:13px}.date-card .row-del{margin:0}
-@media(max-width:390px){.date-table th,.date-table td{padding:8px 3px;font-size:11px}.date-table .amount-input{width:68px;padding:7px 2px}.date-table .cell-del{font-size:10px;padding:5px 5px}.date-card-foot strong{font-size:12px}}.date-table{min-width:640px;width:100%;border-collapse:collapse}.date-table th,.date-table td{padding:8px 5px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}.date-table th{font-size:12px;color:var(--green);background:#f7fbf8}.date-table .person-name{text-align:left;font-weight:800;padding-left:10px;min-width:95px}.date-table .amount-input{width:58px;padding:7px 2px;text-align:center}.date-table .person-total{font-weight:850;color:var(--green);min-width:92px}.date-table .cell-del{margin:auto}.date-card-foot{justify-content:space-between}.date-card-foot strong{font-size:13px;color:var(--green)}@media(max-width:430px){.date-table{min-width:590px}.date-table .amount-input{width:52px}.date-card-head strong{font-size:18px}}.date-table .person-name{display:flex;align-items:center;justify-content:flex-start;gap:5px;text-align:left;font-weight:800;padding:8px 5px 8px 9px;min-width:100px}.name-mini-del{flex:0 0 19px;width:19px;height:19px;padding:0;border:0;border-radius:50%;background:#fde9e9;color:#b83232;font-size:14px;font-weight:900;line-height:19px;text-align:center;cursor:pointer}.name-mini-del:disabled{opacity:.4}.date-table{min-width:570px}.date-table .amount-input{width:56px}.date-table .person-total{min-width:88px}@media(max-width:430px){.date-table{min-width:550px}.date-table .amount-input{width:50px}.date-table .person-name{min-width:92px}} .add-person-date{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.date-person-select{max-width:190px;min-width:120px;border:1px solid var(--line);border-radius:9px;padding:8px;background:white;font:inherit;font-size:13px}
-/* Notebook-style compact ledger layout */
-.date-card{border:2px solid #b9d7c2;border-radius:12px;background:#fffdf7;box-shadow:0 2px 8px #25452a12;margin:0 0 16px}
-.date-card-head{background:#eaf5e9;border-bottom:2px solid #c9dfcc;padding:10px 12px}
-.date-card-head strong{font-size:20px;letter-spacing:.4px}
-.date-table-wrap{overflow-x:hidden}
-.date-table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse}
-.date-table th,.date-table td{padding:8px 2px;border-bottom:1px solid #dce8dc;white-space:normal}
-.date-table th{font-size:11px;background:#f4f8ed;color:#315e3e}
-.date-table th:first-child,.date-table .person-name{width:25%}
-.date-table th:nth-child(2),.date-table th:nth-child(3),.date-table th:nth-child(4){width:15%}
-.date-table th:last-child{width:30%}
-.date-table .person-name{min-width:0!important;gap:3px;padding:7px 2px 7px 5px;font-size:12px;overflow-wrap:anywhere}
-.date-table .amount-input{width:100%!important;max-width:48px;padding:8px 1px;font-size:13px;border:1px solid #cbd9cc;border-radius:7px;background:#fff}
-.date-table .person-total{min-width:0!important;font-size:12px;overflow-wrap:anywhere}
-.name-mini-del{width:17px;height:17px;flex-basis:17px;line-height:17px;font-size:12px}
-.date-card-foot{background:#fbfdf9;border-top:1px solid #e0e9df;padding:9px 8px}
-.add-entry{font-size:12px;padding:8px 7px}
-.date-person-select{min-width:100px;max-width:145px;font-size:12px;padding:7px}
-@media(max-width:380px){.date-table th,.date-table td{padding:7px 1px;font-size:10px}.date-table .amount-input{font-size:12px;padding:7px 0}.date-table .person-name{font-size:11px}.date-table .person-total{font-size:11px}.date-card-head strong{font-size:18px}}
-
-/* Simple notebook ledger: name left, one amount box right */
-.date-table{min-width:0!important;width:100%;table-layout:fixed}
-.date-table th:first-child{width:62%;text-align:left;padding-left:12px}
-.date-table th:last-child{width:38%;text-align:right;padding-right:18px}
-.date-table .person-name{width:62%;min-width:0!important;display:flex;align-items:center;justify-content:flex-start;gap:7px;text-align:left;padding:10px 8px 10px 12px;font-size:15px}
-.date-table .amount-cell{width:38%;text-align:right;padding:7px 14px 7px 4px}
-/* Small delete control beside each name */
-.date-table .person-name{gap:6px}
-.name-mini-del{display:inline-flex;align-items:center;justify-content:center;flex:0 0 19px;width:19px;height:19px;margin-left:2px;padding:0;border:0;border-radius:50%;background:#fde9e9;color:#b83232;font-size:14px;font-weight:900;line-height:19px;cursor:pointer}
-.name-mini-del:disabled{opacity:.4}
-
-.date-table .amount-input{width:100%!important;max-width:120px;height:38px;text-align:right;padding:7px 10px;font-size:16px;font-weight:700;border:1px solid #bfd2c2;border-radius:8px;background:#fff}
-.date-table th{font-size:13px;text-align:left}.date-table th:last-child{text-align:right}
-@media(max-width:380px){.date-table .person-name{font-size:14px}.date-table .amount-input{max-width:105px}}
-
-.name-mini-edit{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;margin-left:1px;padding:0;border:0;border-radius:6px;background:#e8f0ff;color:#2457a6;font-size:14px;font-weight:800;cursor:pointer}.name-mini-edit:disabled{opacity:.4}
-
-/* Horizontal name-and-amount cards: each name sits directly above its amount. */
-.date-card{background:#fffdf7;border:2px solid #c5ddca;border-radius:14px;margin:0 0 15px;overflow:hidden}
-.date-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px;background:#eaf5e9;border-bottom:1px solid var(--line)}
-.people-row{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;padding:12px;align-items:stretch;-webkit-overflow-scrolling:touch}
-.person-card{position:relative;flex:0 0 112px;min-width:112px;padding:9px 7px 8px;border:1px solid #dce8dc;border-radius:11px;background:#fbfefb;text-align:center}
-.person-name{display:flex;align-items:center;justify-content:center;gap:4px;min-height:29px;margin:0 10px 7px 0;font-size:13px;font-weight:800;color:#123c29;overflow-wrap:anywhere}
-.person-card .amount-input{display:block;width:100%;height:38px;padding:6px 4px;border:1px solid #bfd2c2;border-radius:8px;background:#fff;text-align:center;font-size:15px;font-weight:750}
-.person-card .name-mini-del{position:absolute;right:4px;top:4px;width:19px;height:19px;padding:0;border:0;border-radius:50%;background:#fde9e9;color:#b83232;font-size:14px;font-weight:900;line-height:19px;cursor:pointer}
-.person-card .name-mini-edit{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:0;border-radius:5px;background:#e8f0ff;color:#2457a6;font-size:13px;cursor:pointer}
-.date-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;background:#fbfdf9;border-top:1px solid var(--line)}
-.date-card-foot strong{color:var(--green);font-size:13px}
-.add-entry{border:1px dashed var(--green);background:#f1f8f3;color:var(--green);border-radius:9px;padding:8px 10px;font-size:12px;font-weight:750}
-.date-person-select{max-width:160px;min-width:110px;border:1px solid var(--line);border-radius:8px;padding:8px;background:white;font:inherit;font-size:12px}
-@media(max-width:390px){.person-card{flex-basis:100px;min-width:100px}.date-card-foot strong{font-size:12px}}
-
-
-/* Multiple amounts under every name; each amount has its own delete control. */
-.person-card{flex-basis:124px;min-width:124px;padding-top:28px}.person-name{margin-right:0;min-height:28px}.amount-list{display:flex;flex-direction:column;gap:6px}.amount-row{display:flex;align-items:center;gap:4px}.person-card .amount-row .amount-input{min-width:0;flex:1;width:1px;height:34px;font-size:14px}.amount-mini-del{flex:0 0 22px;width:22px;height:22px;border:0;border-radius:6px;background:#fde9e9;color:#b83232;font-size:16px;font-weight:900;line-height:22px;padding:0;cursor:pointer}.amount-mini-del:disabled{opacity:.4}.add-amount{width:100%;margin-top:2px;padding:7px 3px;font-size:11px}.person-card .name-mini-del{top:5px;right:5px}
+:root{--green:#16794b;--dark:#123c29;--pale:#e8f4eb;--bg:#f3f7f4;--line:#dfe9e1;--red:#b83232;--muted:#6d7b72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#18231c;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:var(--green);color:#fff;padding:22px 16px 30px;border-radius:0 0 24px 24px}
+.top,main{max-width:850px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:850}.sub{font-size:13px;color:#d9eee0;margin-top:4px}
+main{padding:0 12px 32px}.summary{margin:-15px 0 16px;background:#fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 18px #123c2910}.summary small{color:var(--muted)}.total{font-size:28px;font-weight:850;color:var(--green)}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.btn{min-height:42px;padding:9px 13px;border:0;border-radius:10px;background:var(--green);color:#fff;font:700 14px inherit;cursor:pointer}.btn.light{background:#fff;color:var(--green);border:1px solid var(--line)}.btn.red{background:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select{font:inherit}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.panel label{display:block;font-weight:750;margin-bottom:7px}.inline{display:flex;gap:7px;flex-wrap:wrap}.inline input,.inline select{flex:1;min-width:120px}
+.field{min-height:42px;border:1px solid #cbd9ce;border-radius:9px;padding:8px 10px;background:#fff;min-width:0}
+.date-card{background:#fff;border:1px solid #cbdccd;border-radius:14px;margin:0 0 14px;overflow:hidden;box-shadow:0 3px 12px #183b2408}
+.date-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;background:var(--pale);border-bottom:1px solid var(--line)}
+.date-label small{display:block;font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1px}.date-label strong{font-size:20px;color:var(--green)}
+.date-actions{display:flex;gap:6px}.small-btn{min-width:36px;min-height:34px;border:0;border-radius:8px;padding:6px 9px;font-weight:800;background:#e7efff;color:#2457a6}.small-btn.delete{background:#fde9e9;color:var(--red)}
+.people-row{display:flex;gap:9px;overflow-x:auto;padding:11px;align-items:stretch;-webkit-overflow-scrolling:touch}
+.person-card{position:relative;flex:0 0 128px;min-width:128px;padding:29px 8px 9px;border:1px solid var(--line);border-radius:11px;background:#fbfefb}
+.person-title{display:flex;align-items:center;justify-content:center;gap:4px;min-height:28px;margin-bottom:7px;color:var(--dark);font-size:13px;font-weight:850;overflow-wrap:anywhere}
+.person-title .rename{border:0;background:#e8f0ff;color:#2457a6;border-radius:6px;padding:3px 5px;font-weight:800}
+.person-remove{position:absolute;right:5px;top:5px;width:22px;height:22px;border:0;border-radius:50%;background:#fde9e9;color:var(--red);font-size:16px;font-weight:900;line-height:22px;padding:0}
+.amount-list{display:flex;flex-direction:column;gap:6px}.amount-row{display:flex;align-items:center;gap:4px}.amount{width:1px;min-width:0;flex:1;height:36px;border:1px solid #bfd2c2;border-radius:8px;padding:5px 4px;text-align:center;font-size:15px;font-weight:750;background:white}
+.amount-remove{width:24px;height:24px;flex:0 0 24px;border:0;border-radius:6px;background:#fde9e9;color:var(--red);font-size:16px;font-weight:900;padding:0}
+.add-amount{width:100%;min-height:34px;margin-top:2px;border:1px dashed var(--green);border-radius:8px;background:#f1f8f3;color:var(--green);font-weight:750;font-size:12px}
+.date-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;background:#fbfdf9;border-top:1px solid var(--line)}.date-total{font-size:13px;font-weight:850;color:var(--green)}
+.date-add-person{display:flex;gap:6px;flex-wrap:wrap}.date-add-person select{max-width:170px;min-width:100px}
+.empty{padding:18px 10px;text-align:center;color:var(--muted);font-size:13px}
+.footer{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.grand{font-size:24px;color:var(--green);font-weight:850}.hint{font-size:12px;color:var(--muted);margin:12px 3px}
+@media(max-width:380px){.person-card{flex-basis:116px;min-width:116px}.date-label strong{font-size:18px}.toolbar .btn{padding:8px 10px;font-size:13px}}
 </style>
 </head>
 <body>
-<header><div class="top"><div><div class="brand">उधार खाता</div><div class="sub">रोज़ का हिसाब • अपने आप कुल जोड़</div></div><button class="btn orange" id="install" hidden>ऐप इंस्टॉल करें</button></div></header>
+<header><div class="top"><div><div class="brand">उधार खाता</div><div class="sub">हर तारीख का अलग हिसाब • कुल अपने आप जुड़ेगा</div></div><button class="btn" id="install" hidden>इंस्टॉल</button></div></header>
 <main>
-<section class="summary"><div><small>सभी लोगों की कुल उधारी</small><div class="total" id="grandTotal">₹0</div></div><div style="text-align:right"><small id="peopleCount">0 लोग</small><div style="color:var(--green);font-weight:700;font-size:13px">ऑफलाइन खाता</div></div></section>
-<div class="actions"><button class="btn" id="addPerson">＋ नया नाम</button><button class="btn" id="addDate">＋ अगली तारीख</button><button class="btn orange" id="save">सेव करें</button><button class="btn light" id="edit">EDIT बंद</button></div>
-<div id="personForm" class="person-form" hidden><label for="newPersonName">नया नाम लिखें</label><div class="person-form-row"><input id="newPersonName" class="search" type="text" maxlength="50" placeholder="जैसे राम, दिनेश, पंचम" autocomplete="off"><button class="btn" id="savePerson" type="button">नाम सेव करें</button><button class="btn light" id="cancelPerson" type="button">रद्द</button></div><small id="personError" role="status"></small></div>
-<div class="tools"><input class="search" id="search" placeholder="नाम खोजें…" aria-label="नाम खोजें"></div>
-<section class="table-card"><div class="scroll" id="scroll"><div id="ledger" aria-label="उधारी का हिसाब"></div></div></section>
-<div class="bottom"><div><small style="color:var(--muted)">दिख रहे नामों का कुल</small><div class="grand" id="visibleTotal">₹0</div></div><div class="actions" style="margin:0"><button class="btn light" id="backup">Backup</button><button class="btn light" id="restoreBtn">Restore</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div></div>
-<p class="note" id="status" role="status">तारीख DD/MM/YY में दिखेगी। बदलने के लिए तारीख पर दबाकर DD/MM/YY लिखें; तारीख के पास लाल × दबाकर पूरी तारीख की लाइन हटाएँ। डेटा इसी मोबाइल में सेव होता है।</p>
+<section class="summary"><div><small>कुल बाकी उधारी</small><div class="total" id="grandTotal">₹0</div></div><div style="text-align:right"><small id="peopleCount">0 नाम</small><div style="font-size:12px;color:var(--green);font-weight:700">मोबाइल में सेव</div></div></section>
+<div class="toolbar"><button class="btn" id="newName">＋ नया नाम</button><button class="btn" id="newDate">＋ अगली तारीख</button><button class="btn light" id="editMode">EDIT बंद</button></div>
+<section class="panel" id="namePanel" hidden><label for="nameInput">व्यक्ति का नाम</label><div class="inline"><input class="field" id="nameInput" maxlength="60" placeholder="जैसे रामेश, रिंकू, गणेश"><button class="btn" id="saveName">नाम जोड़ें</button><button class="btn light" id="cancelName">रद्द</button></div><small id="nameError" style="color:var(--red)"></small></section>
+<section id="dates"></section>
+<section class="footer"><div><small style="color:var(--muted)">सभी तारीखों का कुल</small><div class="grand" id="allTotal">₹0</div></div><div class="inline"><button class="btn light" id="backup">Backup</button><button class="btn light" id="restore">Restore</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></section>
+<p class="hint" id="status">हर नाम के नीचे जितनी चाहें रकम जोड़ें। लाल × से रकम या उस तारीख का नाम हटाएँ। Backup समय-समय पर डाउनलोड कर लें।</p>
 </main>
 <script>
 (()=>{'use strict';
-const KEY='khata5'; // rows are stored as a growing list; no fixed 10-row limit
-const $=id=>document.getElementById(id);const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN');const pad=n=>String(n).padStart(2,'0');const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};const fmt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1].slice(-2):s||''};const uid=()=>Math.random().toString(36).slice(2,10);
-function normalizeDate(value){const s=String(value||'').trim();let m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);if(m){const y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]);const x=new Date(y,mo-1,d);if(x.getFullYear()===y&&x.getMonth()===mo-1&&x.getDate()===d)return y+'-'+pad(mo)+'-'+pad(d)}m=/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(s);if(m){const d=Number(m[1]),mo=Number(m[2]),y=Number(m[3]);const x=new Date(y,mo-1,d);if(x.getFullYear()===y&&x.getMonth()===mo-1&&x.getDate()===d)return y+'-'+pad(mo)+'-'+pad(d)}return today();}
-let state=null,editing=true,deferredPrompt=null;
-function seed(){return {p:[],r:[{d:today(),v:{}}]};}
-function load(){try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&Array.isArray(old.p)&&Array.isArray(old.r)){state={p:old.p.map(p=>({id:p.id||uid(),n:String(p.n||'')})),r:old.r.map(r=>({d:normalizeDate(r.d),v:Object.fromEntries(Object.entries(r.v||{}).map(([id,val])=>[id,Array.isArray(val)?val.map(x=>String(x??'')):[String(val??'')]]))}))};return}}catch(e){}state=seed();}
-function persist(show=true){try{localStorage.setItem(KEY,JSON.stringify(state));if(show)$('status').textContent='सेव हो गया • '+new Date().toLocaleTimeString('hi-IN');return true}catch(e){$('status').textContent='मोबाइल में जगह कम है। Backup लें।';return false}}
-function amountsFor(r,id){const v=r.v[id];return Array.isArray(v)?v:[v===undefined?'':String(v)]}function sumAmounts(v){return (Array.isArray(v)?v:[v??'']).reduce((n,x)=>n+(Number(x)||0),0)}function totalFor(id){return state.r.reduce((s,r)=>s+sumAmounts(r.v[id]),0)}
-function render(){
- const q=$('search').value.trim().toLocaleLowerCase('hi');
- let html='';
- state.r.forEach((r,i)=>{
-  const entries=state.p.filter(p=>r.v[p.id]!==undefined&&p.n.toLocaleLowerCase('hi').includes(q));
-  const dateTotal=entries.reduce((sum,p)=>sum+sumAmounts(r.v[p.id]),0);
-  const cards=entries.map(p=>{
-   const amounts=amountsFor(r,p.id);
-   const amountRows=amounts.map((amount,j)=>`<div class="amount-row"><input class="amount-input" data-amount="${i}" data-person="${p.id}" data-amount-index="${j}" type="number" min="0" step="1" inputmode="numeric" placeholder="₹ रकम" value="${safe(amount)}" ${editing?'':'disabled'} aria-label="${safe(p.n)} की रकम"><button class="amount-mini-del" data-delete-amount="${i}" data-delete-person="${p.id}" data-delete-index="${j}" ${editing?'':'disabled'} title="यह रकम हटाएँ">×</button></div>`).join('');
-   return `<div class="person-card"><button class="name-mini-del" data-clear-amount="${i}" data-clear-person="${p.id}" ${editing?'':'disabled'} title="इस तारीख से नाम हटाएँ">×</button><div class="person-name"><span>${safe(p.n)}</span><button class="name-mini-edit" data-edit-person="${p.id}" ${editing?'':'disabled'} title="नाम बदलें">✎</button></div><div class="amount-list">${amountRows}<button class="add-entry add-amount" data-add-amount="${i}" data-add-person="${p.id}" ${editing?'':'disabled'}>＋ रकम जोड़ें</button></div></div>`;
-  }).join('');
-  const options=state.p.filter(p=>r.v[p.id]===undefined).map(p=>`<option value="${p.id}">${safe(p.n)}</option>`).join('');
-  html+=`<section class="date-card"><div class="date-card-head"><div><small>DATE</small><strong>${safe(fmt(r.d))}</strong></div><div class="date-head-actions"><button class="date-edit-btn" data-date-edit="${i}" ${editing?'':'disabled'}>EDIT</button><button class="row-del" data-row-delete="${i}" ${editing?'':'disabled'}>×</button></div></div><div class="people-row">${cards||'<div class="empty">इस तारीख पर अभी कोई नाम नहीं है।</div>'}</div><div class="date-card-foot"><div class="add-person-date"><select class="date-person-select" data-entry-select="${i}" ${editing?'':'disabled'}><option value="">नाम चुनें</option>${options}</select><button class="add-entry" data-entry-confirm="${i}" ${editing?'':'disabled'}>＋ नाम जोड़ें</button></div><strong>इस तारीख का TOTAL: ${money(dateTotal)}</strong></div></section>`;
- });
- if(!state.r.length)html='<div class="empty">अभी कोई तारीख नहीं। ＋ अगली तारीख दबाएँ।</div>';
- const grand=state.p.reduce((sum,p)=>sum+totalFor(p.id),0);
- $('ledger').innerHTML=html;$('grandTotal').textContent=money(grand);
- $('visibleTotal').textContent=money(state.p.filter(p=>p.n.toLocaleLowerCase('hi').includes(q)).reduce((sum,p)=>sum+totalFor(p.id),0));
- $('peopleCount').textContent=state.p.filter(p=>p.n.trim()).length+' लोग';
- $('edit').textContent=editing?'EDIT बंद':'EDIT चालू';
- const lastDate=state.r.length?normalizeDate(state.r[state.r.length-1].d):today();
- const nextDate=new Date(lastDate+'T12:00:00');nextDate.setDate(nextDate.getDate()+1);
- $('addDate').textContent='＋ अगली तारीख '+pad(nextDate.getDate())+'/'+pad(nextDate.getMonth()+1)+'/'+String(nextDate.getFullYear()).slice(-2);
- $('edit').classList.toggle('orange',!editing);persist(false);
+const KEY='khata5';
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN');
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1].slice(-2):s||''};
+const uid=()=>Math.random().toString(36).slice(2,11);
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function validDate(s){const m=/^(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})$/.exec(String(s).trim());if(!m)return null;const d=+m[1],mo=+m[2],y=m[3].length===2?2000+(+m[3]):+m[3],dt=new Date(y,mo-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;return y+'-'+pad(mo)+'-'+pad(d)}
+let state={p:[],r:[]},editing=true,deferred=null;
+function seed(){return {p:[],r:[{d:today(),v:{}}]}}
+function normalize(){
+ const raw=state;
+ state.p=(Array.isArray(raw.p)?raw.p:[]).map(p=>({id:String(p.id||uid()),n:String(p.n||'')})).filter(p=>p.n.trim());
+ state.r=(Array.isArray(raw.r)?raw.r:[]).map(r=>{const v={};Object.entries(r.v||{}).forEach(([id,a])=>{v[id]=Array.isArray(a)?a.map(x=>String(x??'')):[String(a??'')]});return {d:/^\d{4}-\d{2}-\d{2}$/.test(r.d||'')?r.d:today(),v}}).filter(r=>r.d);
+ if(!state.r.length)state.r.push({d:today(),v:{}});
 }
-function safe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('ledger').addEventListener('change',e=>{const t=e.target;if(t.dataset.amount!==undefined){const r=state.r[Number(t.dataset.amount)];if(r){const id=t.dataset.person,j=Number(t.dataset.amountIndex||0),arr=amountsFor(r,id);arr[j]=t.value===''?'':String(Math.max(0,Number(t.value)||0));r.v[id]=arr;persist(false);render()}}});
-$('ledger').addEventListener('click',e=>{const addAmount=e.target.dataset.addAmount;if(addAmount!==undefined){const i=Number(addAmount),id=e.target.dataset.addPerson,arr=amountsFor(state.r[i],id);arr.push('');state.r[i].v[id]=arr;persist(false);render();return}const deleteAmount=e.target.dataset.deleteAmount;if(deleteAmount!==undefined){const i=Number(deleteAmount),id=e.target.dataset.deletePerson,j=Number(e.target.dataset.deleteIndex||0),r=state.r[i],arr=amountsFor(r,id);if(arr.length===1){if(confirm('यह आखिरी रकम है। इसे हटाने पर इस तारीख से नाम भी हट जाएगा। जारी रखें?'))delete r.v[id]}else{arr.splice(j,1);r.v[id]=arr}persist();render();return}const addEntry=e.target.dataset.entryConfirm;if(addEntry!==undefined){const i=Number(addEntry),select=$('ledger').querySelector('[data-entry-select="'+i+'"]'),personId=select?.value;if(!personId){alert('पहले नाम चुनें।');return}if(!state.p.some(p=>p.id===personId)||state.r[i].v[personId]!==undefined){alert('यह नाम इस तारीख पर पहले से जुड़ा है।');render();return}state.r[i].v[personId]='';persist();render();return}const editPerson=e.target.dataset.editPerson;if(editPerson){const person=state.p.find(p=>p.id===editPerson);if(!person)return;const entered=prompt('नया नाम लिखें:',person.n);if(entered!==null){const n=entered.trim();if(!n){alert('नाम खाली नहीं हो सकता।');return}if(state.p.some(p=>p.id!==editPerson&&p.n.trim().toLocaleLowerCase('hi')===n.toLocaleLowerCase('hi'))){alert('यह नाम पहले से जुड़ा है।');return}person.n=n;persist();render()}return}const clearAmount=e.target.dataset.clearAmount;if(clearAmount!==undefined){const i=Number(clearAmount),personId=e.target.dataset.clearPerson;const person=state.p.find(p=>p.id===personId);if(confirm((person?.n||'इस व्यक्ति')+' का नाम '+fmt(state.r[i]?.d||'')+' की सूची से हटाएँ? सिर्फ इसी तारीख पर इसका नाम और रकम हटेगी। बाकी लोगों और दूसरी तारीखों का हिसाब सुरक्षित रहेगा।')){delete state.r[i].v[personId];persist();render()}return}const editDate=e.target.dataset.dateEdit;if(editDate!==undefined){const i=Number(editDate);const entered=prompt('नई तारीख DD/MM/YY में लिखें (जैसे 18/12/26):',fmt(state.r[i]?.d||today()));if(entered!==null){const m=/^(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})$/.exec(entered.trim());if(!m){alert('तारीख DD/MM/YY में लिखें, जैसे 18/12/26।');return}const d=Number(m[1]),mo=Number(m[2]),rawYear=Number(m[3]),y=m[3].length===2?2000+rawYear:rawYear,x=new Date(y,mo-1,d);if(x.getFullYear()!==y||x.getMonth()!==mo-1||x.getDate()!==d){alert('यह तारीख सही नहीं है।');return}state.r[i].d=y+'-'+pad(mo)+'-'+pad(d);persist();render()}return}const p=e.target.dataset.personDelete;if(p){const person=state.p.find(x=>x.id===p);if(confirm((person?.n||'यह नाम')+' का पूरा उधार चुक गया है? उसका नाम और इस व्यक्ति की सभी रकम की एंट्री हमेशा के लिए हट जाएँगी। क्या हटाएँ?')){state.p=state.p.filter(x=>x.id!==p);state.r.forEach(r=>delete r.v[p]);render()}}const row=e.target.dataset.rowDelete;if(row!==undefined){const i=Number(row);const date=state.r[i]?.d||'';if(confirm((date?fmt(date):'इस तारीख')+' की पूरी लाइन और सभी लोगों की इस दिन की रकम हट जाएगी। क्या हटाएँ?')){state.r.splice(i,1);persist();render()}}});
-$('addPerson').onclick=()=>{$('personForm').hidden=false;$('personError').textContent='';$('newPersonName').value='';$('newPersonName').focus()};
-function savePerson(){const n=$('newPersonName').value.trim();if(!n){$('personError').textContent='पहले नाम लिखें।';$('newPersonName').focus();return}if(state.p.some(p=>p.n.trim().toLocaleLowerCase('hi')===n.toLocaleLowerCase('hi'))){$('personError').textContent='यह नाम पहले से जुड़ा है।';$('newPersonName').focus();return}const person={id:uid(),n};state.p.push(person);if(!state.r.length)state.r.push({d:today(),v:{}});state.r[state.r.length-1].v[person.id]=[''];persist();$('personForm').hidden=true;$('personError').textContent='';render();$('status').textContent='“'+n+'” नाम आखिरी तारीख में जुड़ गया। अब रकम लिखें।'}
-$('savePerson').onclick=savePerson;
-$('newPersonName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();savePerson()}});
-$('cancelPerson').onclick=()=>{$('personForm').hidden=true;$('personError').textContent=''};
-$('addDate').onclick=()=>{const last=state.r.length?normalizeDate(state.r[state.r.length-1].d):today();const d=new Date(last+'T12:00:00');d.setDate(d.getDate()+1);state.r.push({d:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),v:{}});persist();render();$('status').textContent='नई तारीख '+fmt(state.r[state.r.length-1].d)+' जुड़ गई।';$('ledger').lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'});};
-$('save').onclick=()=>{if(persist())alert('आपका हिसाब मोबाइल में सेव हो गया।')};
-$('edit').onclick=()=>{editing=!editing;render()};
-$('search').oninput=render;
-$('backup').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='udhar-khata-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
-$('restoreBtn').onclick=()=>$('restoreFile').click();
-$('restoreFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.p)||!Array.isArray(d.r))throw Error();if(confirm('मौजूदा हिसाब की जगह बैकअप वाला हिसाब लाएँ?')){state=d;persist();render();alert('बैकअप वापस आ गया।')}}catch(_){alert('यह सही बैकअप फाइल नहीं है।')}e.target.value=''};reader.readAsText(f)};
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('install').hidden=false});
-$('install').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('install').hidden=true}else alert('Chrome के ⋮ मेन्यू में “Add to Home screen” या “Install app” चुनें।')};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&Array.isArray(x.p)&&Array.isArray(x.r)){state=x;normalize();return}}catch(e){}state=seed()}
+function save(show=true){try{localStorage.setItem(KEY,JSON.stringify(state));if(show)$('status').textContent='सेव हो गया • '+new Date().toLocaleTimeString('hi-IN');return true}catch(e){$('status').textContent='मोबाइल की जगह कम है। Backup डाउनलोड करें।';return false}}
+function arrFor(row,id){const a=row.v[id];return Array.isArray(a)?a:[a===undefined?'':String(a)]}
+function sum(a){return (Array.isArray(a)?a:[a??'']).reduce((s,x)=>s+(Number(x)||0),0)}
+function total(){return state.r.reduce((s,r)=>s+Object.values(r.v).reduce((n,a)=>n+sum(a),0),0)}
+function render(){
+ let html='';
+ state.r.forEach((row,i)=>{
+  const people=state.p.filter(p=>Object.prototype.hasOwnProperty.call(row.v,p.id));
+  const cards=people.map(p=>{
+   const amounts=arrFor(row,p.id);
+   const amountHtml=amounts.map((a,j)=>'<div class="amount-row"><input class="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="₹ रकम" value="'+safe(a)+'" data-amount="'+i+'" data-person="'+safe(p.id)+'" data-index="'+j+'" '+(editing?'':'disabled')+'><button class="amount-remove" data-del-amount="'+i+'" data-person="'+safe(p.id)+'" data-index="'+j+'" '+(editing?'':'disabled')+' aria-label="रकम हटाएँ">×</button></div>').join('');
+   return '<article class="person-card"><button class="person-remove" data-del-person="'+i+'" data-person="'+safe(p.id)+'" '+(editing?'':'disabled')+' aria-label="इस तारीख से नाम हटाएँ">×</button><div class="person-title"><span>'+safe(p.n)+'</span><button class="rename" data-rename="'+safe(p.id)+'" '+(editing?'':'disabled')+' aria-label="नाम बदलें">✎</button></div><div class="amount-list">'+amountHtml+'</div><button class="add-amount" data-add-amount="'+i+'" data-person="'+safe(p.id)+'" '+(editing?'':'disabled')+'>＋ रकम जोड़ें</button></article>';
+  }).join('');
+  const available=state.p.filter(p=>!Object.prototype.hasOwnProperty.call(row.v,p.id));
+  const opts=available.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.n)+'</option>').join('');
+  const dateTotal=people.reduce((s,p)=>s+sum(row.v[p.id]),0);
+  html+='<section class="date-card"><div class="date-head"><div class="date-label"><small>तारीख</small><strong>'+fmt(row.d)+'</strong></div><div class="date-actions"><button class="small-btn" data-edit-date="'+i+'" '+(editing?'':'disabled')+'>तारीख बदलें</button><button class="small-btn delete" data-del-date="'+i+'" '+(editing?'':'disabled')+'>×</button></div></div><div class="people-row">'+(cards||'<div class="empty">इस तारीख पर अभी कोई नाम नहीं है।</div>')+'</div><div class="date-foot"><div class="date-add-person"><select class="field" id="pick-'+i+'" '+(editing?'':'disabled')+'><option value="">नाम चुनें</option>'+opts+'</select><button class="btn light" data-add-existing="'+i+'" '+(editing?'':'disabled')+'>＋ नाम जोड़ें</button></div><strong class="date-total">इस तारीख का कुल: '+money(dateTotal)+'</strong></div></section>';
+ });
+ $('dates').innerHTML=html||'<div class="empty">अभी तारीख नहीं है। अगली तारीख जोड़ें।</div>';
+ $('grandTotal').textContent=money(total());$('allTotal').textContent=money(total());$('peopleCount').textContent=state.p.length+' नाम';
+ $('editMode').textContent=editing?'EDIT बंद':'EDIT चालू';
+ const last=state.r[state.r.length-1]?.d||today(),d=new Date(last+'T12:00:00');d.setDate(d.getDate()+1);
+ $('newDate').textContent='＋ अगली तारीख '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(-2);
+}
+$('newName').onclick=()=>{$('namePanel').hidden=false;$('nameInput').value='';$('nameError').textContent='';$('nameInput').focus()};
+function addName(){const n=$('nameInput').value.trim();if(!n){$('nameError').textContent='पहले नाम लिखें।';return}if(state.p.some(p=>p.n.toLocaleLowerCase('hi')===n.toLocaleLowerCase('hi'))){$('nameError').textContent='यह नाम पहले से मौजूद है।';return}const p={id:uid(),n};state.p.push(p);const row=state.r[state.r.length-1]||{d:today(),v:{}};if(!state.r.length)state.r.push(row);row.v[p.id]=[''];save(false);$('namePanel').hidden=true;render();$('status').textContent=n+' आखिरी तारीख में जुड़ गया। रकम लिखें।'}
+$('saveName').onclick=addName;$('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')addName()});$('cancelName').onclick=()=>$('namePanel').hidden=true;
+$('newDate').onclick=()=>{const last=state.r[state.r.length-1]?.d||today(),d=new Date(last+'T12:00:00');d.setDate(d.getDate()+1);state.r.push({d:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),v:{}});save(false);render();$('dates').lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'});};
+$('editMode').onclick=()=>{editing=!editing;render()};
+$('dates').addEventListener('input',e=>{const t=e.target;if(!t.matches('[data-amount]'))return;const i=+t.dataset.amount,row=state.r[i],id=t.dataset.person,j=+t.dataset.index;if(!row||!row.v[id])return;const a=arrFor(row,id);a[j]=t.value===''?'':String(Math.max(0,Number(t.value)||0));row.v[id]=a;save(false);const card=t.closest('.date-card');const p=state.p.find(x=>x.id===id);if(card&&p){const totalEl=card.querySelector('.date-total');const people=state.p.filter(x=>Object.hasOwn(row.v,x.id));totalEl.textContent='इस तारीख का कुल: '+money(people.reduce((s,x)=>s+sum(row.v[x.id]),0));}$('grandTotal').textContent=money(total());$('allTotal').textContent=money(total())});
+$('dates').addEventListener('change',e=>{if(e.target.matches('[data-amount]')){save(false);render()}});
+$('dates').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.addAmount!==undefined){const row=state.r[+b.dataset.addAmount],id=b.dataset.person;if(row){arrFor(row,id).push('');row.v[id]=arrFor(row,id);save(false);render()}return}
+ if(b.dataset.delAmount!==undefined){const row=state.r[+b.dataset.delAmount],id=b.dataset.person,j=+b.dataset.index;if(!row)return;const a=arrFor(row,id);if(a.length===1){if(!confirm('यह आखिरी रकम है। हटाने पर इस तारीख से नाम भी हट जाएगा।'))return;delete row.v[id]}else{a.splice(j,1);row.v[id]=a}save();render();return}
+ if(b.dataset.delPerson!==undefined){const row=state.r[+b.dataset.delPerson],id=b.dataset.person,p=state.p.find(x=>x.id===id);if(row&&confirm((p?.n||'नाम')+' और इसकी सभी रकम सिर्फ '+fmt(row.d)+' से हटाएँ? दूसरी तारीखों का हिसाब सुरक्षित रहेगा।')){delete row.v[id];save();render()}return}
+ if(b.dataset.rename){const p=state.p.find(x=>x.id===b.dataset.rename);if(!p)return;const n=prompt('नाम बदलें:',p.n);if(n===null)return;if(!n.trim()){alert('नाम खाली नहीं हो सकता।');return}if(state.p.some(x=>x.id!==p.id&&x.n.toLocaleLowerCase('hi')===n.trim().toLocaleLowerCase('hi'))){alert('यह नाम पहले से है।');return}p.n=n.trim();save();render();return}
+ if(b.dataset.addExisting!==undefined){const i=+b.dataset.addExisting,row=state.r[i],sel=$('pick-'+i),id=sel?.value;if(!id){alert('पहले नाम चुनें।');return}if(Object.hasOwn(row.v,id)){alert('यह नाम पहले से जुड़ा है।');return}row.v[id]=[''];save();render();return}
+ if(b.dataset.editDate!==undefined){const i=+b.dataset.editDate,row=state.r[i],s=prompt('नई तारीख DD/MM/YY में लिखें:',fmt(row.d));if(s===null)return;const d=validDate(s);if(!d){alert('सही तारीख लिखें, जैसे 19/12/26।');return}if(state.r.some((x,j)=>j!==i&&x.d===d)){alert('यह तारीख पहले से मौजूद है।');return}row.d=d;save();render();return}
+ if(b.dataset.delDate!==undefined){const i=+b.dataset.delDate,row=state.r[i];if(confirm(fmt(row.d)+' की पूरी तारीख और उस दिन का सभी उधार हट जाएगा। क्या हटाएँ?')){state.r.splice(i,1);save();render()}return}
+});
+$('backup').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='udhari-khata-backup.json';a.click();URL.revokeObjectURL(url)};
+$('restore').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!Array.isArray(x.p)||!Array.isArray(x.r))throw Error();if(confirm('मौजूदा हिसाब की जगह बैकअप लाएँ?')){state=x;normalize();save();render();alert('Backup वापस आ गया।')}}catch(err){alert('यह सही backup फाइल नहीं है।')}e.target.value=''};reader.readAsText(f)};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(!deferred){alert('Chrome के ⋮ मेन्यू से Add to Home screen चुनें।');return}deferred.prompt();await deferred.userChoice;deferred=null;$('install').hidden=true};
 load();render();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>$('status').textContent='ऑफलाइन मोड तैयार • डेटा इसी मोबाइल में सेव होता है।').catch(()=>$('status').textContent='ऑफलाइन कैश सेट नहीं हो पाया।'));
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>$('status').textContent='नया ऐप तैयार • डेटा इसी मोबाइल में सेव होता है।').catch(()=>{}));
 })();
 </script>
 </body></html>
