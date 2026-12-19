@@ -57,6 +57,11 @@ tfoot td{background:#eff8f1;color:var(--green);font-weight:850;border-bottom:0}t
 .date-table th:last-child{width:38%;text-align:right;padding-right:18px}
 .date-table .person-name{width:62%;min-width:0!important;display:flex;align-items:center;justify-content:flex-start;gap:7px;text-align:left;padding:10px 8px 10px 12px;font-size:15px}
 .date-table .amount-cell{width:38%;text-align:right;padding:7px 14px 7px 4px}
+/* Small delete control beside each name */
+.date-table .person-name{gap:6px}
+.name-mini-del{display:inline-flex;align-items:center;justify-content:center;flex:0 0 19px;width:19px;height:19px;margin-left:2px;padding:0;border:0;border-radius:50%;background:#fde9e9;color:#b83232;font-size:14px;font-weight:900;line-height:19px;cursor:pointer}
+.name-mini-del:disabled{opacity:.4}
+
 .date-table .amount-input{width:100%!important;max-width:120px;height:38px;text-align:right;padding:7px 10px;font-size:16px;font-weight:700;border:1px solid #bfd2c2;border-radius:8px;background:#fff}
 .date-table th{font-size:13px;text-align:left}.date-table th:last-child{text-align:right}
 @media(max-width:380px){.date-table .person-name{font-size:14px}.date-table .amount-input{max-width:105px}}
