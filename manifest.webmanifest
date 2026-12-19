@@ -2,13 +2,13 @@
   "id":"./",
   "name":"उधार खाता",
   "short_name":"उधार खाता",
-  "description":"बिना इंटरनेट उधारी का हिसाब रखें",
+  "description":"रोज़ का उधारी हिसाब रखें",
   "lang":"hi-IN",
   "start_url":"./",
   "scope":"./",
   "display":"standalone",
-  "orientation":"landscape",
-  "background_color":"#f4f7f4",
+  "orientation":"portrait",
+  "background_color":"#f3f7f4",
   "theme_color":"#16794b",
   "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
